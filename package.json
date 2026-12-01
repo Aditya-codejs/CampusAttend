@@ -1,0 +1,28 @@
+{
+  "name": "campusattend",
+  "version": "1.0.0",
+  "description": "CampusAttend - University Student Attendance Management System",
+  "scripts": {
+    "server": "npm --prefix server run dev",
+    "client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "seed": "npm --prefix server run seed",
+    "test": "npm run test:server && npm run test:client",
+    "test:server": "npm --prefix server test",
+    "test:client": "npm --prefix client test",
+    "test:e2e": "npm --prefix client run test:e2e",
+    "build": "npm --prefix client run build",
+    "start:server": "npm --prefix server start",
+    "start:client": "npm --prefix client start"
+  },
+  "keywords": [
+    "attendance",
+    "mern",
+    "university",
+    "education"
+  ],
+  "author": "CampusAttend Team",
+  "license": "MIT"
+}

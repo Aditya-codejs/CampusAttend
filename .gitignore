@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Generated test artifacts
+e2e-artifacts/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Private keys and local credentials
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
