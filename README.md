@@ -125,9 +125,14 @@ Before the first deployment:
    `VITE_API_BASE_URL` with the public backend API URL, for example
    `https://your-backend.example.com/api`. This is a URL, not a secret; do not
    put credentials or private keys in a `VITE_` variable.
-3. Open **Settings → Pages** and set **Build and deployment → Source** to
+3. If Pages has not been enabled yet, create a fine-grained personal access
+   token limited to this repository with **Administration: write** and
+   **Pages: write** permissions. Save it as the repository Actions secret
+   `PAGES_ENABLEMENT_TOKEN`. The workflow uses this token only to enable Pages
+   and configure the site for GitHub Actions; it does not print or expose it.
+4. Open **Settings → Pages** and confirm **Build and deployment → Source** is
    **GitHub Actions**.
-4. Push to `main` or run **Deploy frontend to GitHub Pages** from the
+5. Push to `main` or run **Deploy frontend to GitHub Pages** from the
    **Actions** tab. The workflow sets the project base path and creates a
    `404.html` fallback so React Router routes continue to load on refresh.
 
