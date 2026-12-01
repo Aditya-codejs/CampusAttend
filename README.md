@@ -105,6 +105,39 @@ Navigate to `http://localhost:5173`.
 
 ---
 
+## 🌐 Deploy the frontend to GitHub Pages
+
+The React/Vite frontend can be deployed as a GitHub Pages project site. The
+GitHub Actions workflow builds only `client/`; the Node.js API and MongoDB
+database must be hosted separately.
+
+For local frontend development, set `VITE_API_BASE_URL` in an untracked
+`client/.env.local` to the backend API URL ending in `/api`. If it is unset,
+the client uses the local `/api` Vite proxy.
+
+Before the first deployment:
+
+1. Host the Node.js backend and MongoDB separately. Configure the backend's
+   allowed client origin (`CLIENT_URL`) to
+   `https://aditya-codejs.github.io`.
+2. In the GitHub repository, open **Settings → Secrets and variables →
+   Actions → Variables** and create the repository variable
+   `VITE_API_BASE_URL` with the public backend API URL, for example
+   `https://your-backend.example.com/api`. This is a URL, not a secret; do not
+   put credentials or private keys in a `VITE_` variable.
+3. Open **Settings → Pages** and set **Build and deployment → Source** to
+   **GitHub Actions**.
+4. Push to `main` or run **Deploy frontend to GitHub Pages** from the
+   **Actions** tab. The workflow sets the project base path and creates a
+   `404.html` fallback so React Router routes continue to load on refresh.
+
+The expected site URL is
+[`https://aditya-codejs.github.io/CampusAttend/`](https://aditya-codejs.github.io/CampusAttend/).
+The site will be available after Pages is enabled, the API URL variable is
+configured, and the workflow completes successfully.
+
+---
+
 ## 🧪 Automated Tests
 
 Run all backend and frontend tests from the project root:

@@ -29,6 +29,16 @@ describe('API authentication error handling', () => {
   afterEach(() => {
     api.defaults.adapter = originalAdapter;
     vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  it('uses the configured API base URL', async () => {
+    vi.stubEnv('VITE_API_BASE_URL', 'https://api.example.test/api');
+    vi.resetModules();
+
+    const { default: configuredApi } = await import('./api');
+
+    expect(configuredApi.defaults.baseURL).toBe('https://api.example.test/api');
   });
 
   it('preserves the current session when login rejects credentials', async () => {
