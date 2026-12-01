@@ -29,20 +29,8 @@ jobs:
           cache: npm
           cache-dependency-path: client/package-lock.json
 
-      - name: Validate Pages enablement token
-        env:
-          PAGES_ENABLEMENT_TOKEN: ${{ secrets.PAGES_ENABLEMENT_TOKEN }}
-        run: |
-          if [ -z "$PAGES_ENABLEMENT_TOKEN" ]; then
-            echo "::error::Add a repository Actions secret named PAGES_ENABLEMENT_TOKEN with Pages and Administration write permissions."
-            exit 1
-          fi
-
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
-          token: ${{ secrets.PAGES_ENABLEMENT_TOKEN }}
 
       - name: Install frontend dependencies
         run: npm ci --prefix client
